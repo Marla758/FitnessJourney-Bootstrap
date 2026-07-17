@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FitnessJourney – Personal Training</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <style>
+        /* ---------- Global ---------- */
+        body {
+            background: #f8f9fa;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        /* ---------- Navbar ---------- */
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand i {
+            font-size: 1.6rem;
+        }
+
+        /* ---------- Hero Slides ---------- */
+        .hero-slide {
+            min-height: 85vh;
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(0, 0, 0, 0.45);
+            color: #fff;
+        }
+        .hero-slide .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-slide h1 {
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            letter-spacing: -1px;
+        }
+        .hero-slide p {
+            font-size: 1.3rem;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Slide backgrounds */
+        .slide-1 {
+            background-image: url('images/photo4.png');
+        }
+        .slide-2 {
+            background-image: url('images/photo5.png');
+        }
+        .slide-3 {
+            background-image: url('images/photo6.png');
+        }
+
+        /* Carousel controls */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            padding: 1.8rem;
+            background-size: 50%;
+        }
+
+        /* ---------- Cards ---------- */
+        .card {
+            border: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.12) !important;
+        }
+        .card .display-3 {
+            line-height: 1.2;
+        }
+
+        /* ---------- Trainers ---------- */
+        .trainer-card img {
+            height: 280px;
+            object-fit: cover;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+
+        /* ---------- Pricing ---------- */
+        .pricing-card {
+            border-radius: 1rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+        }
+        .pricing-card .card-header {
+            border-radius: 1rem 1rem 0 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        /* ---------- FAQ ---------- */
+        .accordion-button:not(.collapsed) {
+            background-color: #d1e7dd;
+            color: #0a3622;
+        }
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+        }
+
+        /* ---------- Form ---------- */
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.2);
+        }
+
+        /* ---------- Footer ---------- */
+        footer a {
+            color: #a8e6cf;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* ---------- Responsive tweaks ---------- */
+        @media (max-width: 768px) {
+            .hero-slide {
+                min-height: 70vh;
+            }
+            .hero-slide h1 {
+                font-size: 2.4rem !important;
+            }
+            .hero-slide p {
+                font-size: 1rem;
+            }
+            .trainer-card img {
+                height: 220px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero-slide {
+                min-height: 60vh;
+            }
+            .hero-slide h1 {
+                font-size: 1.8rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVIGATION                               -->
+    <!-- ======================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+
+            <!-- Brand -->
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#home">
+                <img src="images/logo.png" alt="FitnessJourney Logo" height="28" class="me-2">
+                FitnessJourney
+            </a>
+
+            <!-- Mobile toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Nav links -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                    <a href="#register" class="btn btn-success rounded-pill px-4">
+                        <i class="bi bi-person-plus-fill me-1"></i> Join Today
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<!-- ======================================== -->
+<!-- HERO CAROUSEL                            -->
+<!-- ======================================== -->
+<header id="home">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <div class="hero-slide slide-1 d-flex align-items-center text-center">
+                    <div class="container">
+                        <h1 class="display-3 fw-bold">Transform Your Life</h1>
+                        <p class="lead">Personal training tailored to your goals – in-studio, at-home, or online.</p>
+                        <a href="#register" class="btn btn-success btn-lg px-5 py-3 mt-2">Get Started</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-slide slide-2 d-flex align-items-center text-center">
+                    <div class="container">
+                        <h1 class="display-3 fw-bold">Mobile Gym</h1>
+                        <p class="lead">We bring the gym directly to you. No equipment? No problem.</p>
+                        <a href="#services" class="btn btn-success btn-lg px-5 py-3 mt-2">Explore Services</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-slide slide-3 d-flex align-items-center text-center">
+                    <div class="container">
+                        <h1 class="display-3 fw-bold">Train Anywhere</h1>
+                        <p class="lead">Virtual coaching + nutrition support for real, lasting results.</p>
+                        <a href="#contact" class="btn btn-success btn-lg px-5 py-3 mt-2">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+
+    </div>
+</header>
+
+<!-- ======================================== -->
+<!-- PROMOTIONAL ALERT                        -->
+<!-- ======================================== -->
+<section class="container mt-4">
+    <div class="alert alert-success alert-dismissible fade show text-center shadow-sm" role="alert">
+        <strong><i class="bi bi-gift me-2"></i> Limited Time Offer!</strong>
+        Register this month and receive a <strong>FREE</strong> 30‑minute consultation.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- ABOUT                                    -->
+<!-- ======================================== -->
+<section id="about" class="container py-5">
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+            <h2 class="display-6 fw-bold mb-3">About <span class="text-success">FitnessJourney</span></h2>
+            <p class="lead">
+                At FitnessJourney, we believe that fitness should be accessible, enjoyable, and tailored to your unique lifestyle.
+            </p>
+            <p>
+                Our mission is to help individuals build healthier habits, improve their confidence, and achieve lasting results
+                through personalized fitness and nutrition guidance.
+            </p>
+            <p>
+                Whether you prefer training in our private studio, with our mobile gym, or through virtual coaching,
+                our experienced trainers are committed to supporting you every step of your fitness journey.
+                We focus on creating customized workout programs and practical nutrition strategies that fit your goals and schedule.
+            </p>
+            <p>
+                Investing in your health is one of the best decisions you can make.
+                No matter where you are starting from, we are here to motivate, educate, and empower you
+                to become the strongest and healthiest version of yourself.
+            </p>
+            <a href="#register" class="btn btn-success btn-lg mt-2">
+                <i class="bi bi-arrow-right-circle me-2"></i>Start Your Journey
+            </a>
+        </div>
+
+        <div class="col-lg-6">
+            <img src="images/photo1.png"
+            class="img-fluid rounded-4 shadow-lg"
+            alt="FitnessJourney training session" />
+        </div>
+
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- SERVICES                                 -->
+<!-- ======================================== -->
+<section id="services" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-2">Our <span class="text-success">Services</span></h2>
+        <p class="text-center text-muted mb-5">Everything you need to reach your fitness goals, all in one place.</p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-person-arms-up display-3 text-success mb-3"></i>
+                        <h4 class="fw-bold">Personal Training</h4>
+                        <p>One-on-one coaching designed specifically for your fitness goals, whether you're a beginner or an athlete.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-egg-fried display-3 text-success mb-3"></i>
+                        <h4 class="fw-bold">Meal Planning</h4>
+                        <p>Healthy, delicious meal plans and nutrition coaching to fuel your body and maximize your results.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-laptop display-3 text-success mb-3"></i>
+                        <h4 class="fw-bold">Virtual Coaching</h4>
+                        <p>Train from anywhere with customized online workouts, video check-ins, and real accountability.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-truck display-3 text-success mb-3"></i>
+                        <h4 class="fw-bold">Mobile Gym</h4>
+                        <p>We bring the equipment to you – your home, office, or park. No gym membership required.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-heart-pulse display-3 text-success mb-3"></i>
+                        <h4 class="fw-bold">Wellness Coaching</h4>
+                        <p>Holistic support for sleep, stress management, and overall well-being to complement your training.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-people display-3 text-success mb-3"></i>
+                        <h4 class="fw-bold">Group Sessions</h4>
+                        <p>Small-group training that combines the energy of a community with personalized attention.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- TRAINERS                                 -->
+<!-- ======================================== -->
+<section id="trainers" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-2">Meet the <span class="text-success">Trainers</span></h2>
+        <p class="text-center text-muted mb-5">Passionate professionals dedicated to your success.</p>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-6 col-lg-5">
+                <div class="card trainer-card shadow-sm h-100">
+                    <img src="images/marla.png"
+                    class="card-img-top"
+                    alt="Marla – Fitness Trainer" />
+                    <div class="card-body text-center">
+                        <h4 class="fw-bold mb-1">Marla</h4>
+                        <p class="text-muted small">Weight‑Loss Specialist</p>
+                        <p>
+                            Marla lost over <strong>80 lbs in 10 months</strong>.
+                            She uses her personal transformation story to inspire and guide clients
+                            toward lasting success with empathy and practical strategies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5">
+                <div class="card trainer-card shadow-sm h-100">
+                    <img src="images/randy.png"
+                    class="card-img-top"
+                    alt="Randy – Fitness Trainer" />
+                    <div class="card-body text-center">
+                        <h4 class="fw-bold mb-1">Randy</h4>
+                        <p class="text-muted small">Strength &amp; Performance Coach</p>
+                        <p>
+                            Randy has years of professional experience helping clients achieve their fitness goals
+                            through proper technique, motivation, and customized training programs that deliver real results.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- PRICING                                  -->
+<!-- ======================================== -->
+<section id="pricing" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-2">Simple <span class="text-success">Pricing</span></h2>
+        <p class="text-center text-muted mb-5">Choose the plan that fits your lifestyle and start today.</p>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Starter -->
+            <div class="col-md-4">
+                <div class="card pricing-card shadow-sm h-100 text-center border-0">
+                    <div class="card-header bg-success bg-opacity-10 py-3">
+                        <h5 class="mb-0 text-success">Starter</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="price text-success">$250</div>
+                        <p class="text-muted small">per month</p>
+                        <ul class="list-unstyled mt-4">
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>1 session / week</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Online workout plan</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Email support</li>
+                        </ul>
+                        <a href="#register" class="btn btn-outline-success rounded-pill px-5 mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pro (popular) -->
+            <div class="col-md-4">
+                <div class="card pricing-card shadow-lg h-100 text-center border-0 border-top border-success border-4">
+                    <div class="card-header bg-success text-white py-3">
+                        <h5 class="mb-0">Pro <span class="badge bg-warning text-dark ms-2">Popular</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="price text-success">$450</div>
+                        <p class="text-muted small">per month</p>
+                        <ul class="list-unstyled mt-4">
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>3 sessions / week</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Personalized meal plan</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Mobile gym access</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Weekly check‑ins</li>
+                        </ul>
+                        <a href="#register" class="btn btn-success rounded-pill px-5 mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Elite -->
+            <div class="col-md-4">
+                <div class="card pricing-card shadow-sm h-100 text-center border-0">
+                    <div class="card-header bg-success bg-opacity-10 py-3">
+                        <h5 class="mb-0 text-success">Elite</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="price text-success">$600</div>
+                        <p class="text-muted small">per month</p>
+                        <ul class="list-unstyled mt-4">
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Unlimited sessions</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>1‑on‑1 nutrition coaching</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Virtual + mobile gym</li>
+                            <li class="py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Priority support</li>
+                        </ul>
+                        <a href="#register" class="btn btn-outline-success rounded-pill px-5 mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- TESTIMONIALS                             -->
+<!-- ======================================== -->
+<section id="testimonials" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-2">What Our Clients <span class="text-success">Say</span></h2>
+        <p class="text-center text-muted mb-5">Real stories from real people who transformed their lives.</p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">
+                            “Working with Marla changed my life. I've lost 35 pounds and feel stronger than ever.
+                            She truly cares about her clients.”
+                        </p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="bi bi-person-circle fs-2 text-secondary me-2"></i>
+                            <div>
+                                <strong>Jessica R.</strong>
+                                <p class="small text-muted mb-0">Lost 35 lbs in 5 months</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">
+                            “The mobile gym is a game-changer. Randy comes to my house twice a week and
+                            I've never been more consistent with my workouts.”
+                        </p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="bi bi-person-circle fs-2 text-secondary me-2"></i>
+                            <div>
+                                <strong>Marcus T.</strong>
+                                <p class="small text-muted mb-0">Strength training client</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">
+                            “Virtual coaching with Marla kept me accountable during my travels.
+                            I lost 20 pounds and actually enjoyed the process!”
+                        </p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="bi bi-person-circle fs-2 text-secondary me-2"></i>
+                            <div>
+                                <strong>Sarah K.</strong>
+                                <p class="small text-muted mb-0">Virtual coaching client</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- FAQ                                      -->
+<!-- ======================================== -->
+<section id="faq" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-2">Frequently Asked <span class="text-success">Questions</span></h2>
+        <p class="text-center text-muted mb-5">Everything you need to know before getting started.</p>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="accordion" id="faqAccordion">
+
+                    <!-- Q1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                What services does FitnessJourney offer?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We offer personal training (in-studio, mobile gym, and virtual), meal planning,
+                                wellness coaching, and small-group sessions. All services are tailored to your individual goals.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                How does the mobile gym work?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We bring all necessary equipment (weights, mats, resistance bands, etc.) directly to your location
+                                – home, office, or outdoor space. You get a fully equipped gym experience without leaving your comfort zone.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Can I switch between in-person and virtual coaching?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Absolutely! We offer flexible hybrid plans so you can mix in-studio, mobile, and virtual sessions
+                                based on your schedule and preferences.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Do you offer nutrition coaching?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes! Our meal planning and nutrition coaching services are designed to complement your training.
+                                We provide personalized meal plans, grocery lists, and ongoing support to help you fuel your body properly.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                How do I get started?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Simply fill out the registration form below, and we'll reach out within 24 hours to schedule
+                                your free consultation. From there, we'll build a custom plan just for you.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- REGISTRATION FORM                        -->
+<!-- ======================================== -->
+<section id="register" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-2">Start Your <span class="text-success">Journey</span></h2>
+        <p class="text-center text-muted mb-5">Register today and take the first step toward a healthier, stronger you.</p>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <form class="shadow p-4 p-md-5 bg-white rounded-4">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label fw-semibold">First Name</label>
+                            <input type="text" class="form-control" id="firstName" placeholder="Enter first name" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label fw-semibold">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="Enter last name" required />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <input type="email" class="form-control" id="email" placeholder="example@email.com" required />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="goal" class="form-label fw-semibold">Fitness Goal</label>
+                            <select class="form-select" id="goal">
+                                <option selected>Select your goal</option>
+                                <option>Weight Loss</option>
+                                <option>Muscle Gain</option>
+                                <option>General Fitness</option>
+                                <option>Strength Training</option>
+                                <option>Sports Performance</option>
+                                <option>Post‑Rehab / Recovery</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="message" class="form-label fw-semibold">Tell us about your goals</label>
+                            <textarea class="form-control" id="message" rows="4"
+                            placeholder="What do you hope to achieve? Any injuries or special considerations?"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="agree" required />
+                                <label class="form-check-label" for="agree">
+                                    I agree to receive updates and promotional offers from FitnessJourney.
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-success w-100 py-3 fw-semibold">
+                                <i class="bi bi-send me-2"></i>Submit Registration
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- CONTACT                                  -->
+<!-- ======================================== -->
+<section id="contact" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-2">Get in <span class="text-success">Touch</span></h2>
+        <p class="text-center text-muted mb-5">We'd love to hear from you. Reach out anytime.</p>
+
+        <div class="row justify-content-center g-4">
+
+            <div class="col-lg-5">
+                <div class="bg-light p-4 p-md-5 rounded-4 shadow-sm h-100">
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold"><i class="bi bi-envelope-fill text-success me-2"></i>Email</h5>
+                        <p class="mb-0"><a href="mailto:Fitnessjourney.letdoit@gmail.com" class="text-decoration-none">
+                            Fitnessjourney.letdoit@gmail.com
+                        </a></p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold"><i class="bi bi-phone-fill text-success me-2"></i>Phone</h5>
+                        <p class="mb-0"><strong>Randy:</strong> +1 (758) 716-2286</p>
+                        <p><strong>Marla:</strong> +1 (758) 712-9849</p>
+                    </div>
+
+                    <div>
+                        <h5 class="fw-bold"><i class="bi bi-instagram text-success me-2"></i>Instagram</h5>
+                        <p class="mb-0">
+                            <a href="#" class="text-decoration-none">@fitnessjourney_letsdoit</a>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="bg-light p-4 p-md-5 rounded-4 shadow-sm h-100">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-clock-history text-success me-2"></i>Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Mon – Fri:</strong> 6:00 AM – 9:00 PM</li>
+                        <li><strong>Saturday:</strong> 7:00 AM – 7:00 PM</li>
+                        <li><strong>Sunday:</strong> 8:00 AM – 5:00 PM</li>
+                    </ul>
+                    <hr />
+                    <p class="mb-0">
+                        <i class="bi bi-geo-alt-fill text-success me-2"></i>
+                        Serving Saint Lucia &amp; beyond (virtual available worldwide)
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== -->
+<!-- FOOTER                                   -->
+<!-- ======================================== -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <h5 class="fw-bold d-flex align-items-center">
+                    <img src="images/logo.png" alt="FitnessJourney Logo" height="35" class="me-2">FitnessJourney
+                </h5>
+                <p class="text-light-emphasis small">
+                    Empowering you to become the strongest, healthiest version of yourself.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="#about" class="text-light-emphasis text-decoration-none">About</a></li>
+                    <li><a href="#services" class="text-light-emphasis text-decoration-none">Services</a></li>
+                    <li><a href="#trainers" class="text-light-emphasis text-decoration-none">Trainers</a></li>
+                    <li><a href="#pricing" class="text-light-emphasis text-decoration-none">Pricing</a></li>
+                    <li><a href="#contact" class="text-light-emphasis text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="fw-bold">Follow Us</h6>
+                <div class="d-flex gap-3 fs-5">
+                    <a href="#" class="text-light-emphasis"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-light-emphasis"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-light-emphasis"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="text-light-emphasis"><i class="bi bi-tiktok"></i></a>
+                </div>
+                <p class="small text-light-emphasis mt-3 mb-0">
+                    &copy; 2026 FitnessJourney. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<!-- ======================================== -->
+<!-- CONSULTATION MODAL                       -->
+<!-- ======================================== -->
+<div class="modal fade" id="consultationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="bi bi-calendar-check me-2"></i>Free Consultation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Book your free 30‑minute consultation today and discover how FitnessJourney can help you reach your goals.</p>
+                <p class="mb-0"><strong>Simply fill out the registration form</strong> and we'll contact you to schedule your session.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="#register" class="btn btn-success">Go to Registration</a>
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================================== -->
+<!-- TOAST                                    -->
+<!-- ======================================== -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+            <strong class="me-auto"><i class="bi bi-check-circle-fill me-1"></i>FitnessJourney</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            Thank you for registering! We'll be in touch within 24 hours.
+        </div>
+    </div>
+</div>
+
+<!-- ======================================== -->
+<!-- BOOTSTRAP JS                             -->
+<!-- ======================================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- ======================================== -->
+<!-- CUSTOM JS – Toast demo                   -->
+<!-- ======================================== -->
+<script>
+    // Show the toast when the registration form is submitted (demo)
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('#register form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const toastEl = document.getElementById('successToast');
+                const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+                toast.show();
+                // Optionally reset the form
+                form.reset();
+            });
+        }
+
+        // Auto-show the consultation modal after 5 seconds (subtle nudge)
+        setTimeout(function() {
+            const modalEl = document.getElementById('consultationModal');
+            if (modalEl) {
+                const modal = new bootstrap.Modal(modalEl, { backdrop: true });
+                modal.show();
+            }
+        }, 8000);
+    });
+</script>
+
+</body>
+</html>
