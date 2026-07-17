@@ -872,10 +872,11 @@
                 <p>Book your free 30‑minute consultation today and discover how FitnessJourney can help you reach your goals.</p>
                 <p class="mb-0"><strong>Simply fill out the registration form</strong> and we'll contact you to schedule your session.</p>
             </div>
-            <div class="modal-footer">
-                <a href="#register" class="btn btn-success">Go to Registration</a>
-                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
+
+			<div class="modal-footer">
+				<a href="#register" class="btn btn-success" id="modalRegisterBtn">Go to Registration</a>
+				<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+			</div>
         </div>
     </div>
 </div>
@@ -904,9 +905,12 @@
 <!-- ======================================== -->
 <!-- CUSTOM JS – Toast demo                   -->
 <!-- ======================================== -->
+
+
 <script>
-    // Show the toast when the registration form is submitted (demo)
     document.addEventListener('DOMContentLoaded', function() {
+
+        // --- 1. TOAST: Show when registration form is submitted ---
         const form = document.querySelector('#register form');
         if (form) {
             form.addEventListener('submit', function(e) {
@@ -914,19 +918,47 @@
                 const toastEl = document.getElementById('successToast');
                 const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
                 toast.show();
-                // Optionally reset the form
-                form.reset();
+                form.reset(); // Optional: clears the form after submit
             });
         }
 
-        // Auto-show the consultation modal after 5 seconds (subtle nudge)
+        // --- 2. MODAL AUTO-SHOW: Pop up consultation after 8 seconds ---
         setTimeout(function() {
             const modalEl = document.getElementById('consultationModal');
             if (modalEl) {
                 const modal = new bootstrap.Modal(modalEl, { backdrop: true });
                 modal.show();
             }
-        }, 8000);
+        }, 4000);
+
+        // --- 3. MODAL CLOSE & SMOOTH SCROLL: When "Go to Registration" is clicked ---
+        const registerBtn = document.getElementById('modalRegisterBtn');
+        const modalElement = document.getElementById('consultationModal');
+
+        if (registerBtn && modalElement) {
+            registerBtn.addEventListener('click', function(e) {
+                // 1. Prevent the default instant jump
+                e.preventDefault();
+
+                // 2. Get the target section (the register section)
+                const targetId = this.getAttribute('href'); // '#register'
+                const targetSection = document.querySelector(targetId);
+
+                // 3. Close the modal
+                const modal = bootstrap.Modal.getInstance(modalElement);
+                if (modal) {
+                    modal.hide();
+                }
+
+                // 4. Wait for the modal fade animation (about 300ms), then scroll smoothly
+                setTimeout(function() {
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 300);
+            });
+        }
+
     });
 </script>
 
